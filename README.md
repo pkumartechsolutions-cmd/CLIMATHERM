@@ -1,0 +1,7 @@
+# ClimaTherm — initial website build
+Run `npm run dev` with Node.js 18+ and open http://localhost:5173. No dependencies required. `npm run build`, `npm run lint`, `npm test` validate the static site. The HTML files are the deployable website.
+
+17 pages; 12 product categories; 47 model rows extracted from the supplied Word document. Product illustrations are generic, explicitly labelled, not actual photographs. Reference-inspired design, not an exact source-code replica. Original Therm-X source was not supplied. Client must supply logo, actual photos, contact information, domain, form delivery endpoint and approved technical specifications before production. Enquiry currently downloads a text file locally and does not send it. No WhatsApp/Maps links until verified details are provided. Stability/custom chamber specifications were not separately supplied. No deployment performed. Browser visual and device testing remain outstanding. Sitemap requires confirmed production domain.
+
+## V18 image replacement
+All non-logo image slots are intentionally blank. Replace `assets/home/slide-hd-1.webp` through `slide-hd-3.webp`, `hero.webp`, `installation.webp`, `calibration.webp`, `maintenance.webp`, and `design.webp` with client images using the same filenames. Individual product images are in `assets/products/<product-slug>.webp` and shared by the catalogue, quick view and detail pages. Keep the WebP format. Logo assets are unchanged.
