@@ -14,3 +14,64 @@
 .page-about .ct-about .ct-copy h2::after{content:'';position:absolute;bottom:0;left:0;width:64px;height:3px;border-radius:3px;background:#0088a0;transform-origin:left;animation:ctAccent .65s ease both}
 @keyframes ctAccent{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.page-about .ct-about .ct-copy h2::after{animation:none}}
+
+/* V74: relevant imagery and centered promise content. */
+.page-about .ct-about .ct-strengths .ct-values article{padding:14px;gap:16px;text-align:left;align-items:flex-start}
+.page-about .ct-strength-photo{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#eaf2f5;border-radius:10px}
+.page-about .ct-about .ct-promise{text-align:center}
+.page-about .ct-about .ct-promise .about-card p{max-width:850px;margin:12px auto}
+.page-about .ct-about .ct-promise .button{display:inline-flex;justify-content:center;margin:22px auto 0}
+.page-about .ct-about .ct-promise .ct-direction img{max-width:850px;margin:0 auto 24px}
+/* V76: restore compact strengths cards; align direction cards consistently. */
+.page-about .ct-about .ct-pair{align-items:stretch}
+.page-about .ct-about .ct-pair .ct-direction{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:14px;min-width:0}
+.page-about .ct-about .ct-pair .ct-direction img{width:100%;max-width:100%;height:clamp(180px,22vw,300px);object-fit:cover;margin:0;border-radius:12px;background:#edf3f6}
+.page-about .ct-about .ct-pair .ct-direction h2,.page-about .ct-about .ct-pair .ct-direction p{margin:0;text-align:left}
+
+/* V80: fill About photo frames; keep only Promise centered. */
+.page-about .ct-about .ct-split>.ct-media>img{object-fit:cover;object-position:center;padding:0}
+.page-about .ct-about .ct-pair .ct-direction{padding:0;overflow:hidden;gap:0}
+.page-about .ct-about .ct-pair .ct-direction img{display:block;width:100%;max-width:none;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:0;flex-shrink:0}
+.page-about .ct-about .ct-pair .ct-direction h2{padding:22px 24px 10px}
+.page-about .ct-about .ct-pair .ct-direction p{padding:0 24px 24px}
+.page-about .ct-about .ct-promise .about-card{text-align:center}
+
+/* V81: compact About cards, scoped to About only. */
+.page-about .ct-about .ct-band{padding:clamp(24px,3vw,48px) 0}
+.page-about .ct-about .ct-pair{gap:clamp(16px,2vw,24px)}
+.page-about .ct-about .ct-pair .ct-direction img{height:clamp(150px,16vw,220px);aspect-ratio:auto;object-fit:cover;object-position:center}
+.page-about .ct-about .ct-pair .ct-direction h2{padding:16px 20px 8px;font-size:clamp(23px,2.4vw,34px)}
+.page-about .ct-about .ct-pair .ct-direction p{padding:0 20px 18px}
+.page-about .ct-about .ct-strengths .ct-values article{min-height:110px;padding:18px}
+
+/* V82 — compact editorial layout, isolated to the About page. */
+body.page-about .ct-about .wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+body.page-about .ct-about .ct-band{padding:24px 0}
+body.page-about .ct-about .ct-split{grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:28px;align-items:center}
+body.page-about .ct-about .ct-founder{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+body.page-about .ct-about .ct-split>.ct-media{height:clamp(200px,21vw,280px);min-height:0;align-self:center;border-radius:12px;background:#eaf2f5}
+body.page-about .ct-about .ct-split>.ct-media>img{object-fit:cover;object-position:center}
+body.page-about .ct-about .ct-split>.ct-copy{justify-content:center;text-align:left}
+body.page-about .ct-about .ct-kicker{font-size:11px;letter-spacing:.12em;margin:0 0 8px}
+body.page-about .ct-about h2{font-size:clamp(23px,2.2vw,32px);line-height:1.2;margin:0 0 12px}
+body.page-about .ct-about .ct-copy h2{padding-bottom:10px}
+body.page-about .ct-about p{font-size:15px;line-height:1.55;margin:0 0 9px}
+body.page-about .ct-about .button{margin-top:8px;padding:10px 16px;font-size:13px}
+body.page-about .ct-about .ct-facts{padding:12px 0}
+body.page-about .ct-about .ct-fact-grid>div{padding:8px 18px;gap:4px}
+body.page-about .ct-about .ct-fact-grid strong{font-size:34px}
+body.page-about .ct-about .ct-pair{gap:18px}
+body.page-about .ct-about .ct-pair .ct-direction{border-radius:12px;border:1px solid #d2e0e6;background:white;box-shadow:0 5px 16px #0028580b}
+body.page-about .ct-about .ct-pair .ct-direction img{height:clamp(120px,13vw,170px);object-fit:cover}
+body.page-about .ct-about .ct-pair .ct-direction h2{font-size:24px;padding:14px 18px 6px;margin:0}
+body.page-about .ct-about .ct-pair .ct-direction p{padding:0 18px 16px;margin:0}
+body.page-about .ct-about .ct-strengths .ct-values{gap:12px}
+body.page-about .ct-about .ct-strengths .ct-values article{min-height:76px;padding:14px 16px;justify-content:center;border-radius:10px;border-top:1px solid #bdd5dd;border-left:3px solid #0088a0;box-shadow:0 3px 12px #0028580a}
+body.page-about .ct-about .ct-strengths .ct-values h3{font-size:16px;line-height:1.35}
+body.page-about .ct-about .ct-steps{margin:8px 0;gap:6px}
+body.page-about .ct-about .ct-steps span{padding:8px 10px;font-size:13px}
+body.page-about .ct-about .ct-promise{padding:24px;border-radius:12px;text-align:center}
+body.page-about .ct-about .ct-promise .about-card p{margin:8px auto;max-width:850px}
+body.page-about .ct-about .ct-promise .button{margin:12px auto 0}
+@media(max-width:760px){body.page-about .ct-about .wrap{width:calc(100% - 32px)}body.page-about .ct-about .ct-split,body.page-about .ct-about .ct-founder{grid-template-columns:1fr;gap:16px}body.page-about .ct-about .ct-split>.ct-media{height:220px}body.page-about .ct-about .ct-band{padding:20px 0}body.page-about .ct-about .ct-fact-grid>div{padding:6px}body.page-about .ct-about .ct-fact-grid strong{font-size:26px}}
+@media(max-width:560px){body.page-about .ct-about .ct-pair,body.page-about .ct-about .ct-strengths .ct-values{grid-template-columns:1fr}body.page-about .ct-about .ct-pair .ct-direction img{height:150px}}

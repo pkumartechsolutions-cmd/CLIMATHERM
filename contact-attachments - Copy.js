@@ -1,0 +1,7 @@
+
+'use strict';
+(()=>{const form=document.querySelector('#enquiry');const input=document.querySelector('#requirement-files');if(!form||!input)return;const list=document.querySelector('#attachment-list');const error=document.querySelector('#attachment-error');let files=[];const allowed=/\.(pdf|dwg|dxf|step|stp|jpe?g|png|webp)$/i;
+function render(){list.replaceChildren();files.forEach((file,index)=>{const chip=document.createElement('span');chip.className='attachment-chip';const name=document.createElement('span');name.textContent=file.name;const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','Remove '+file.name);remove.addEventListener('click',()=>{files.splice(index,1);error.textContent='';render();});chip.append(name,remove);list.append(chip);});}
+form.querySelector('.attachment-trigger').addEventListener('click',()=>input.click());input.addEventListener('change',()=>{const issues=[];for(const file of input.files){if(!allowed.test(file.name)||file.size>10*1024*1024||!file.size){issues.push('Invalid file: '+file.name);continue;}if(files.some(f=>f.name===file.name&&f.size===file.size&&f.lastModified===file.lastModified))continue;if(files.length>=5){issues.push('Maximum 5 files.');break;}files.push(file);}input.value='';error.textContent=issues.join(' ');render();});
+form.addEventListener('formdata',event=>{if(files.length)event.formData.append('Documents to attach manually',files.map(f=>f.name).join(', '));});
+})();

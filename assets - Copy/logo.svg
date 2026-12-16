@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 658 153" width="658" height="153" role="img" aria-label="ClimaTherm">
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2fbff"/>
+      <stop offset="0.55" stop-color="#d7ecf7"/>
+      <stop offset="1" stop-color="#9ec9e0"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b3a63"/>
+      <stop offset="1" stop-color="#041f38"/>
+    </linearGradient>
+  </defs>
+
+  <!-- glass mark with a chamber glyph -->
+  <rect x="6" y="18" width="106" height="117" rx="26" fill="url(#glass)" stroke="#ffffff" stroke-width="2"/>
+  <rect x="27" y="40" width="64" height="52" rx="8" fill="url(#screen)"/>
+  <rect x="34" y="47" width="50" height="38" rx="4" fill="#bfe9f6" opacity="0.92"/>
+  <path d="M41 74l8-9 7 5 7-12 8 9 6-4" fill="none" stroke="#006d80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="27" y="100" width="30" height="8" rx="4" fill="#006d80" opacity="0.85"/>
+  <rect x="62" y="100" width="29" height="8" rx="4" fill="#006d80" opacity="0.35"/>
+
+  <!-- wordmark -->
+  <text x="132" y="94" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif"
+        font-size="62" font-weight="700" letter-spacing="-1.6">
+    <tspan fill="#002858">Clima</tspan><tspan fill="#006d80">Therm</tspan>
+  </text>
+  <rect x="134" y="108" width="76" height="4" rx="2" fill="#0088a0"/>
+  <text x="134" y="139" font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif"
+        font-size="14.5" font-weight="600" letter-spacing="3.4" fill="#4d6580">ENVIRONMENTAL TEST CHAMBERS</text>
+</svg>
