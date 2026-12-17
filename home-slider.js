@@ -2,7 +2,7 @@
 (()=>{
  const hero=document.querySelector('.ref-hero'); if(!hero)return;
  const image=hero.querySelector('#slide-image');
- const slides=[['slide-hd-1.webp','Concept visualization of an environmental test chamber'],['slide-hd-2.webp','Concept visualization of a custom environmental chamber'],['slide-hd-3.webp','Concept visualization of industrial testing equipment']];
+ const slides=[['slide-hd-1.webp','Environmental and thermal shock test chambers'],['slide-hd-2.webp','Battery and walk-in test chambers'],['slide-hd-3.webp','Industrial oven and salt spray chamber']];
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'); let index=0,timer=null,playing=!reduced.matches,hover=false,focused=false,request=0,animation;
  const preloaded=slides.map(([src])=>{const img=new Image();img.src='assets/home/'+src;return img;});
  async function show(n){index=(n+slides.length)%slides.length;const target=index,token=++request;try{await preloaded[target].decode();}catch{return;}if(token!==request)return;animation?.cancel();image.src=preloaded[target].src;image.alt=slides[target][1];if(!reduced.matches)animation=image.animate([{opacity:.25,transform:'translateX(0)'},{opacity:1,transform:'translateX(0)'}],{duration:320,easing:'ease-out'});}
