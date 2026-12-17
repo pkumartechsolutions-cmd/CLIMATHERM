@@ -94,6 +94,30 @@ details p{margin:0 0 16px}
 .box .ticks{margin:0;font-size:.93rem}.box.call{background:var(--g16);border-color:var(--g16);color:#fff}.box.call h3{color:#fff}
 #rental .box,#rental details{border-color:var(--g35)}
 .badge{display:inline-block;border:2px solid var(--g35);border-radius:40px;padding:6px 16px;font-weight:700;font-size:.9rem;margin:0 0 20px;color:#fff}.hero .split .badge{color:#fff}
-/* V88: client theme, content-driven alignment and responsive spacing. */
-.wrap{width:100%;max-width:1600px;padding-inline:20px}.sec{padding:32px 0}.top{padding:36px 0}.hero{padding:32px 0 0}.split{gap:24px;align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.split>div:not(.slider):not(.shot){align-self:center;min-width:0}.split>.pic,.split>.slider,.split>.shot{position:relative;aspect-ratio:auto;height:100%;min-height:0;width:100%;object-fit:contain}.split>.pic{height:0;min-height:100%}.split>.slider,.split>.shot{min-height:240px}.shot img{position:absolute;inset:0}.grid{gap:20px}.box{padding:20px}.grid>.box{height:100%}.box p:last-child{margin-bottom:0}.page-about .custom-copy{max-width:1600px}.promise-section{padding-top:0}.promise-card{background:var(--g16);color:#fff;border-radius:8px;padding:20px;text-align:center}.promise-card h2{color:#fff}.promise-card p{max-width:85ch;margin:10px auto}.page-services .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:stretch}.page-services .panel>img{height:0;min-height:100%;width:100%;object-fit:cover}.page-services .panel>div{padding:20px;min-width:0}.page-contact .top-align{align-items:stretch}.page-contact .top-align>div{align-self:stretch!important;display:flex;flex-direction:column}.page-contact .top-align>div .box{flex:1}.attachment-area{margin-bottom:12px}.attachment-chip{display:inline-flex;align-items:center;gap:8px;padding:5px 8px;margin:4px;background:var(--tint);overflow-wrap:anywhere}.attachment-chip button{cursor:pointer}.drop-list{max-height:calc(100dvh - 100px);overflow:auto}.card .body h3{min-height:2.4em}.card .body{min-width:0}.cta{padding:28px 0}.scroll{max-width:100%}.tabs>*{min-width:0}
-@media(max-width:940px){.split,.page-services .panel{grid-template-columns:minmax(0,1fr)}.split>.pic,.page-services .panel>img{height:auto;min-height:0;aspect-ratio:4/3;max-height:360px}.split>.slider,.split>.shot{height:auto;aspect-ratio:4/3;min-height:0}.sec{padding:24px 0}.drop-list{max-height:none}.page-contact .top-align>div{display:block}.card .body h3{min-height:0}}
+
+/* Alignment refinements: retain the client layout and palette. */
+.split,.grid,.tabs,.ft-grid{min-width:0}
+.split>*,.grid>*,.tabs>*,.ft-grid>*{min-width:0}
+.split{gap:clamp(24px,4vw,56px)}
+.grid{align-items:stretch}
+.grid>.box,.grid>.group{height:100%}
+.card .body h3{overflow-wrap:anywhere}
+.card .body .more{padding-top:8px}
+.box,.group,.panel>div{overflow-wrap:anywhere}
+.box> :last-child,.group> :last-child,.panel>div> :last-child{margin-bottom:0}
+.stats div{padding-inline:12px;text-align:center}
+.tablist.flat{width:100%;max-width:100%}
+.tablist.flat button{flex:1 0 auto}
+.tablist button{line-height:1.4}
+.panel{margin-bottom:0}
+.scroll{max-width:100%}
+@media(min-width:941px){
+.hero .split,.sec .split:not(.top-align){align-items:stretch}
+.hero .split>.slider,.sec .split:not(.top-align)>img.pic{height:100%;min-height:0;aspect-ratio:auto}
+.hero .split>div:first-child,.sec .split:not(.top-align)>div{align-self:center}
+.hero .split>.slider{align-self:stretch}
+.sec .split:not(.top-align)>img.pic{align-self:stretch}
+.top .split{align-items:center}
+}
+@media(max-width:940px){.hero{padding-top:36px}.top{padding:36px 0}.sec{padding:40px 0}.tablist{max-width:100%}.tablist button{white-space:normal}.panel>div{padding:22px}.drop-list{max-width:100%}}
+@media(max-width:520px){.wrap{padding-inline:16px}.box,.group,.card .body{padding:18px}.stats div{padding-inline:4px}.stats span{font-size:.75rem}.row>.btn{flex:1 1 auto;text-align:center}.filters #q{max-width:none}.facts{grid-template-columns:minmax(0,1fr)}.panel>img{height:200px}.cta-in{align-items:flex-start}.logo img{max-width:210px;object-fit:contain}.tablist.flat button{white-space:normal}.wa{right:12px;bottom:12px}}
