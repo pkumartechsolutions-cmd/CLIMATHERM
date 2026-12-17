@@ -121,3 +121,11 @@ details p{margin:0 0 16px}
 }
 @media(max-width:940px){.hero{padding-top:36px}.top{padding:36px 0}.sec{padding:40px 0}.tablist{max-width:100%}.tablist button{white-space:normal}.panel>div{padding:22px}.drop-list{max-width:100%}}
 @media(max-width:520px){.wrap{padding-inline:16px}.box,.group,.card .body{padding:18px}.stats div{padding-inline:4px}.stats span{font-size:.75rem}.row>.btn{flex:1 1 auto;text-align:center}.filters #q{max-width:none}.facts{grid-template-columns:minmax(0,1fr)}.panel>img{height:200px}.cta-in{align-items:flex-start}.logo img{max-width:210px;object-fit:contain}.tablist.flat button{white-space:normal}.wa{right:12px;bottom:12px}}
+
+/* Contact only: equal-height columns, with no trailing card margin. */
+.contact-layout > div:first-child{display:grid;grid-template-rows:repeat(4,minmax(min-content,1fr));gap:16px;min-width:0}
+.contact-layout > div:first-child > .box{margin:0;display:flex;flex-direction:column;justify-content:center}
+.contact-layout > #enquiry{margin:0;min-width:0}
+.contact-layout #status:empty{display:none}
+@media(min-width:941px){.contact-layout{align-items:stretch;gap:28px}.contact-layout > #enquiry{align-self:stretch}}
+@media(max-width:940px){.contact-layout > div:first-child{grid-template-rows:none}}
