@@ -27,3 +27,4 @@ open('https://wa.me/918951048701?text='+encodeURIComponent(msg),'_blank','noopen
 document.querySelectorAll('img').forEach(i=>{const fix=()=>{const m=i.getAttribute('src').match(/assets\/.*$/);if(m&&!i.dataset.live){i.dataset.live=1;i.src='https://climatherm-lovat.vercel.app/'+m[0]}};i.addEventListener('error',fix);if(i.complete&&!i.naturalWidth)fix()});
 const p=new URLSearchParams(location.search).get('product'),el=document.querySelector('#enquiry [name=product]');if(p&&el)el.value=p;
 })();
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.classList.add('clk')});
