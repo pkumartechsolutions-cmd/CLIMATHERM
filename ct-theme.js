@@ -20,9 +20,9 @@ const q=$('#q');if(q){let cat='';const run=()=>{let n=0;$$('.card').forEach(c=>{
 q.oninput=run;$$('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));run()})}
 const f=$('#enquiry');if(f)f.onsubmit=async e=>{e.preventDefault();if(!f.reportValidity()||f.dataset.sending)return;
 const v=Object.fromEntries(new FormData(f)),button=f.querySelector('button'),status=$('#status'),original=button.textContent;
-f.dataset.sending='1';f.setAttribute('aria-busy','true');button.disabled=true;button.textContent='Sending enquiry…';status.textContent='Sending your enquiry…';
-try{const r=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v),signal:AbortSignal.timeout(20000)});const data=await r.json().catch(()=>({}));if(!r.ok||!data.ok)throw new Error(data.error||'Email service unavailable. Please use WhatsApp or try again later.');f.reset();status.textContent='Thank you! Your enquiry has been submitted. Reference: '+data.reference;}
-catch(err){status.textContent=err.name==='TimeoutError'?'Delivery could not be confirmed. Please contact us by WhatsApp.':err.message||'Unable to send. Please try again later.';}
+f.dataset.sending='1';f.setAttribute('aria-busy','true');button.disabled=true;button.textContent='Sending enquiry…';status.hidden=true;status.textContent='';
+try{const r=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v),signal:AbortSignal.timeout(20000)});const data=await r.json().catch(()=>({}));if(!r.ok||!data.ok)throw new Error(data.error||'Email service unavailable. Please use WhatsApp or try again later.');f.reset();status.textContent='';status.hidden=true;const popup=$('#enquiry-success');popup.showModal();}
+catch(err){status.hidden=false;status.textContent=err.name==='TimeoutError'?'Delivery could not be confirmed. Please contact us by WhatsApp.':err.message||'Unable to send. Please try again later.';}
 finally{delete f.dataset.sending;f.removeAttribute('aria-busy');button.disabled=false;button.textContent=original;}};
 })();
 (()=>{
