@@ -28,3 +28,37 @@ document.querySelectorAll('img').forEach(i=>{const fix=()=>{const m=i.getAttribu
 const p=new URLSearchParams(location.search).get('product'),el=document.querySelector('#enquiry [name=product]');if(p&&el)el.value=p;
 })();
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.classList.add('clk')});
+(function(){const t=document.querySelector('.sc-track');if(!t)return;const n=t.children.length,dots=document.querySelector('.sc-dots');let i=0,tm;
+for(let k=0;k<n;k++){const d=document.createElement('i');d.onclick=()=>go(k,1);dots.appendChild(d)}
+function go(k,user){i=(k+n)%n;t.style.transform='translateX(-'+i*100+'%)';[...dots.children].forEach((d,x)=>d.classList.toggle('on',x===i));if(user)auto()}
+function auto(){clearInterval(tm);tm=setInterval(()=>go(i+1),5500)}
+document.querySelectorAll('.sc-b').forEach(b=>b.onclick=()=>go(i+ +b.dataset.d,1));
+const v=document.querySelector('.sc-view');v.addEventListener('mouseenter',()=>clearInterval(tm));v.addEventListener('mouseleave',auto);
+let sx=null;v.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});v.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(i+(dx<0?1:-1),1);sx=null});
+go(0);auto()})();
+(function(){const t=document.querySelector('.wc-track');if(!t)return;const n=t.children.length,d=document.querySelector('.wc-dots');let i=0,tm;
+for(let k=0;k<n;k++){const e=document.createElement('i');e.onclick=()=>{go(k);auto()};d.appendChild(e)}
+function go(k){i=(k+n)%n;t.style.transform='translateX(-'+i*100+'%)';[...d.children].forEach((e,x)=>e.classList.toggle('on',x===i))}
+function auto(){clearInterval(tm);tm=setInterval(()=>go(i+1),i===0?4000:3000)}
+const c=t.parentNode;c.addEventListener('mouseenter',()=>clearInterval(tm));c.addEventListener('mouseleave',auto);go(0);auto()})();
+(function(){const c=document.querySelector('.wcar');if(!c)return;const t=c.querySelector('.wc-track'),d=c.querySelector('.wc-dots');
+const step=x=>{const k=[...d.children].findIndex(e=>e.classList.contains('on'));d.children[(k+x+d.children.length)%d.children.length].click()};
+c.querySelector('.wc-prev').onclick=e=>{e.preventDefault();step(-1)};c.querySelector('.wc-next').onclick=e=>{e.preventDefault();step(1)};
+let sx=null;c.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});c.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)step(dx<0?1:-1);sx=null})})();
+(function(){const c=document.querySelector('.wcar');if(!c)return;c.addEventListener('scroll',()=>{c.scrollLeft=0;c.scrollTop=0})})();
+(function(){const b=document.querySelector('.bn');if(!b)return;const t=b.querySelector('.bn-track'),n=t.children.length,d=b.querySelector('.bn-dots');let i=0,tm;
+for(let k=0;k<n;k++){const e=document.createElement('i');e.onclick=()=>go(k,1);d.appendChild(e)}
+function go(k,u){i=(k+n)%n;t.style.transform='translateX(-'+i*100+'%)';[...d.children].forEach((e,x)=>e.classList.toggle('on',x===i));if(u)auto()}
+function auto(){clearInterval(tm);tm=setInterval(()=>go(i+1),3500)}
+b.querySelector('.bn-prev').onclick=()=>go(i-1,1);b.querySelector('.bn-next').onclick=()=>go(i+1,1);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(tm);else auto()});
+b.addEventListener('scroll',()=>{b.scrollLeft=0;b.scrollTop=0});
+let sx=null;b.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});b.addEventListener('touchend',e=>{if(sx==null)return;const x=e.changedTouches[0].clientX-sx;if(Math.abs(x)>40)go(i+(x<0?1:-1),1);sx=null});
+go(0);auto()})();
+/* V62 alias list opens on hover (mouse); tap still works on touch */
+(function(){var hv=window.matchMedia&&matchMedia('(hover:hover)').matches;if(!hv)return;
+document.querySelectorAll('details.alias-d').forEach(function(d){var s=d.querySelector('summary');
+d.addEventListener('mouseenter',function(){d.open=true});
+d.addEventListener('mouseleave',function(){d.open=false});
+if(s)s.addEventListener('click',function(e){e.preventDefault()});
+if(s)s.style.cursor='default';});})();
