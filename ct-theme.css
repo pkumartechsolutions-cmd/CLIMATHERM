@@ -383,6 +383,10 @@ details{border-left:1px solid var(--g35);background:none}
 /* V59 ISO text bottom-right of hero */
 @media(min-width:941px){.hero .badge{top:auto!important;bottom:20px!important}}
 @media(min-width:941px){.hero{padding-bottom:34px!important}.hero .badge{bottom:12px!important}}
+/* V66 two-line alias bar */
+.alias-d summary{border-radius:18px!important;align-items:center;text-align:left;line-height:1.35}
+.alias-d .al-t{display:block}
+.alias-d,.alias-d summary{max-width:100%}.alias-d summary{display:flex!important;width:100%}.alias-d[open] summary,.alias-d summary:hover{background:var(--blue)}
 
 /* Client V65: layout alignment only; retain artwork and motion. */
 .split > *, .grid > *, .tabs > *, .hl-in > *, .ft-grid > *, .specs li > * { min-width: 0; }

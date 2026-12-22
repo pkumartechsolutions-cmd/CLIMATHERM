@@ -1,0 +1,8 @@
+# ClimaTherm enquiry setup
+Static V67 website with a Vercel Node.js function at /api/enquiry. No runtime dependencies. Existing WhatsApp links remain available; form submission now uses email. Attachments are still shared separately via WhatsApp.
+
+1. In Resend, verify a sending subdomain such as notify.climathermtech.com. Add only the DNS records Resend provides for that subdomain. Preserve existing Zoho MX, SPF, DKIM and DMARC records. Do not replace root-domain mail records.
+2. Create a sending-only API key in Resend. In Vercel project Settings > Environment Variables add RESEND_API_KEY, ENQUIRY_FROM_EMAIL (ClimaTherm Website <enquiries@notify.climathermtech.com>), ENQUIRY_TO_EMAIL (info@climathermtech.com). Use a verified sender and confirm recipient with client. Redeploy. Never commit actual keys.
+3. Local testing: copy .env.example to .env.local, fill values, run npx vercel dev (requires Vercel CLI login/link). Python static server cannot run the email endpoint. Run npm test and npm run lint for offline checks. No build command required; keep Vercel framework preset Other and output directory project root/default. If using a custom output directory, ensure api/ is recognized by Vercel.
+4. Submit a test enquiry and confirm actual arrival in Zoho inbox. Reply should target the customer's address. Provider acceptance is not proof of inbox delivery.
+5. Public endpoint includes validation, honeypot and same-origin check, but these are not strong bot protection. Configure Vercel Firewall rate limiting for POST /api/enquiry before public launch where available; monitor Resend quotas. No automatic customer acknowledgement is sent, to avoid creating a public email relay. No attachment upload or database is added.

@@ -18,9 +18,12 @@ tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const k={ArrowDown:1,
 if(tabs.length)pick(0);
 const q=$('#q');if(q){let cat='';const run=()=>{let n=0;$$('.card').forEach(c=>{const ok=(!cat||c.dataset.cat===cat)&&c.dataset.q.includes(q.value.trim().toLowerCase());c.hidden=!ok;if(ok){n++;c.classList.add('seen')}});$('#none').hidden=n>0};
 q.oninput=run;$$('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));run()})}
-const f=$('#enquiry');if(f)f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(f));
-const msg=`Enquiry from website\nName: ${v.name}\nCompany: ${v.company}\nEmail: ${v.email}\nProduct/Service: ${v.product}\nRequirements: ${v.message}`;
-open('https://wa.me/918951048701?text='+encodeURIComponent(msg),'_blank','noopener');$('#status').textContent='WhatsApp is opening with your enquiry. Press send there to deliver it.'};
+const f=$('#enquiry');if(f)f.onsubmit=async e=>{e.preventDefault();if(!f.reportValidity()||f.dataset.sending)return;
+const v=Object.fromEntries(new FormData(f)),button=f.querySelector('button'),status=$('#status'),original=button.textContent;
+f.dataset.sending='1';f.setAttribute('aria-busy','true');button.disabled=true;button.textContent='Sending enquiry…';status.textContent='Sending your enquiry…';
+try{const r=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v),signal:AbortSignal.timeout(20000)});const data=await r.json().catch(()=>({}));if(!r.ok||!data.ok)throw new Error(data.error||'Email service unavailable. Please use WhatsApp or try again later.');f.reset();status.textContent='Thank you! Your enquiry has been submitted. Reference: '+data.reference;}
+catch(err){status.textContent=err.name==='TimeoutError'?'Delivery could not be confirmed. Please contact us by WhatsApp.':err.message||'Unable to send. Please try again later.';}
+finally{delete f.dataset.sending;f.removeAttribute('aria-busy');button.disabled=false;button.textContent=original;}};
 })();
 (()=>{
 // if a local image is missing, load it from the live website
